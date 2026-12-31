@@ -13,7 +13,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	site: "https://blog.jasenon.top/",
 	base: "/",
 	title: "孑深の站",
-	subtitle: "Jasenon 的个人空间",
+	subtitle: "Jasenon",
 	// 电脑端顶栏标题与导航内容区域："left" 左对齐，"center" 居中。
 	topAppBar: {
 		contentAlign: "left",
@@ -130,7 +130,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	},
 	favicon: [
 		// 浏览器标签页图标，路径相对于 public 目录。
-		{ src: "/logo/icon.webp" },
+		{ src: "/jasenon.svg" },
 	],
 });
 

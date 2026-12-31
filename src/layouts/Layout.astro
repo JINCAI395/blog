@@ -124,9 +124,9 @@ const hasMobileBanner = hasBannerImages(siteConfig.banner.src.mobile);
 
 let pageTitle: string;
 if (title) {
-	pageTitle = `${title} - ${siteConfig.title}`;
+	pageTitle = `${title} · ${siteConfig.title} · ${siteConfig.subtitle}`;
 } else {
-	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
+	pageTitle = `${siteConfig.title} · ${siteConfig.subtitle}`;
 }
 
 const favicons: Favicon[] =

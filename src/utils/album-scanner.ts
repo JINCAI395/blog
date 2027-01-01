@@ -169,20 +169,26 @@ function scanAlbumDirectory(entry: fs.Dirent): AlbumGroup | null {
 		return null;
 	}
 	const external = raw.mode === "external";
-	const cover = external
+	const photos = external
+		? externalPhotos(id, raw.photos)
+		: localPhotos(id, albumDir);
+	const declaredCover = external
 		? stringValue(raw.cover)
 		: fs.existsSync(path.join(albumDir, "cover.webp"))
 			? toPublicPath(`${id}/cover.webp`)
 			: fs.existsSync(path.join(albumDir, "cover.jpg"))
 				? toPublicPath(`${id}/cover.jpg`)
 				: "";
+	// Fall back to the first photo when no dedicated cover exists, so an album
+	// that only contains numbered photos is still listed instead of dropped.
+	const cover = declaredCover || photos[0]?.src || "";
 	if (!cover) {
-		console.warn(`[albums] Skipping ${id}: cover is missing`);
+		console.warn(`[albums] Skipping ${id}: no cover and no photos`);
 		return null;
 	}
-	const photos = external
-		? externalPhotos(id, raw.photos)
-		: localPhotos(id, albumDir);
+	if (!declaredCover) {
+		console.warn(`[albums] ${id}: cover is missing, using the first photo`);
+	}
 	return {
 		id,
 		title: stringValue(raw.title, id),

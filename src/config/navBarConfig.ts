@@ -143,6 +143,7 @@ const defaultNavBarConfig: NavBarConfig = {
 		LinkPresets.Archive,
 		LinkPresets.Friends,
 		LinkPresets.Moments,
+		LinkPresets.Albums,
 		LinkPresets.Projects,
 		{
 			name: i18n(I18nKey.more),
@@ -151,7 +152,6 @@ const defaultNavBarConfig: NavBarConfig = {
 				LinkPresets.Categories,
 				LinkPresets.Tags,
 				LinkPresets.Series,
-				LinkPresets.Albums,
 				LinkPresets.Compass,
 				LinkPresets.About,
 			],
